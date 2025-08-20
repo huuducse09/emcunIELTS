@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS 11.0 preparation 👽</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .screen {
+            display: none;
+            padding: 30px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        input, button {
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input {
+            background-color: #fff;
+            border: 2px solid #ffb6c1;
+            padding-left: 20px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ff758c;
+            box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.3);
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 117, 140, 0.4);
+        }
+        
+        .option {
+            display: block;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background-color: #fff5f7;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background-color: #ffeef1;
+            transform: translateX(5px);
+            border-color: #ffb6c1;
+        }
+        
+        .option:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff758c 0%, #ff7eb3 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .option:hover:before {
+            opacity: 1;
+        }
+        
+        .selected {
+            background-color: #ffe4e9;
+            border: 2px solid #ff758c;
+        }
+        
+        .selected:before {
+            opacity: 1;
+        }
+        
+        .correct {
+            background-color: #d4ffd4;
+            border: 2px solid #7cfc00;
+        }
+        
+        .incorrect {
+            background-color: #ffd2d2;
+            border: 2px solid #ff4757;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 15px;
+            background-color: #ffeef1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            z-index: 1;
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+        }
+        
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+        
+        .timer {
+            text-align: right;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #ff758c;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: #fff5f7;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timer.warning {
+            color: #ff4757;
+            background-color: #ffd2d2;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #ff758c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-info {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff758c;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        
+        .error {
+            background-color: #ffd2d2;
+            color: #ff4757;
+            border: 2px solid #ff4757;
+        }
+        
+        .success {
+            background-color: #d4ffd4;
+            color: #2ed573;
+            border: 2px solid #2ed573;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            font-size: 20px;
+            margin: 20px 0;
+            color: #ff758c;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 15px;
+            background-color: #fff5f7;
+            border-radius: 15px;
+            border-left: 5px solid #ff758c;
+        }
+        
+        .result-details {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #fff5f7;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hint {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 5px;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            animation: confetti-fall 5s linear forwards;
+            border-radius: 50%;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .cat {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: float 3s ease-in-out forwards;
+        }
+        
+        .rose {
+            position: absolute;
+            font-size: 25px;
+            color: #ff4757;
+            opacity: 0;
+            animation: rose-fall 4s linear forwards;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rose-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hearts {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4757;
+            opacity: 0;
+            animation: hearts-float 4s ease-in-out forwards;
+        }
+        
+        @keyframes hearts-float {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-50px) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .answer-feedback {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            text-align: center;
+            display: none;
+            border: 3px solid #ff7eb3;
+            animation: popup 0.5s ease-out;
+            max-width: 90%;
+            width: 350px;
+        }
+        
+        @keyframes popup {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .feedback-correct {
+            color: #2ed573;
+            border-color: #2ed573;
+        }
+        
+        .feedback-incorrect {
+            color: #ff4757;
+            border-color: #ff4757;
+        }
+        
+        .feedback-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .feedback-gif {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        .timeup-message {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffd2d2;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #ff4757;
+            animation: shake 0.5s;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 24px;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .answer-feedback {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 5%;"><i class="fas fa-heart"></i></div>
+        <div class="floating-element" style="top: 20%; right: 7%;"><i class="fas fa-star"></i></div>
+        <div class="floating-element" style="top: 40%; left: 8%;"><i class="fas fa-cloud"></i></div>
+        <div class="floating-element" style="top: 70%; right: 10%;"><i class="fas fa-moon"></i></div>
+        <div class="floating-element" style="top: 85%; left: 12%;"><i class="fas fa-sun"></i></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-paw"></i> IELTS 11.0 preparation 👽 <i class="fas fa-paw"></i></h1>
+            <p>Dành riêng cho mẹ Búnn</p>
+        </header>
+        
+        <!-- Màn hình đăng nhập -->
+        <div id="login-screen" class="screen active">
+            <h2><i class="fas fa-lock"></i> Đăng nhập</h2>
+            <p>Vui lòng nhập tên của bạn để tiếp tục</p>
+            <input type="text" id="username" placeholder="Tên của bạn">
+            <div id="hint" class="hint"></div>
+            <button onclick="login()"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+            <div id="login-message" class="message"></div>
+        </div>
+        
+        <!-- Màn hình chào mừng -->
+        <div id="welcome-screen" class="screen">
+            <div class="welcome-message"><i class="fas fa-smile"></i> Xin chào, Vợ anh Pha! <i class="fas fa-smile"></i></div>
+            <p>Bài quiz gồm 19 câu hỏi giúp nâng band lên 11.0 dễ dàngg</p>
+            <p>Chúc em hoàn thành tốt!</p>
+            <p><strong>Lưu ý:</strong> Mỗi câu hỏi có giới hạn thời gian 60 giây!</p>
+            <button onclick="startQuiz()"><i class="fas fa-play"></i> Bắt đầu làm bài</button>
+        </div>
+        
+        <!-- Màn hình làm bài -->
+        <div id="quiz-screen" class="screen">
+            <div class="timer" id="timer"><i class="fas fa-clock"></i> Thời gian còn lại: <span id="time">60</span> giây</div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="question-number"><i class="fas fa-question-circle"></i> Câu hỏi <span id="current-question">1</span>/19</div>
+            </div>
+            <div class="question-text" id="question"></div>
+            <div id="options"></div>
+            <button onclick="nextQuestion()" id="next-btn"><i class="fas fa-arrow-right"></i> Tiếp theo</button>
+        </div>
+        
+        <!-- Màn hình kết quả -->
+        <div id="result-screen" class="screen">
+            <div class="result-info">
+                <h2><i class="fas fa-trophy"></i> Kết quả bài làm</h2>
+                <p id="result-message">Chúc mừng em <span class="welcome-message">Vợ anh Pha</span> đã hoàn thành bài trắc nghiệm!</p>
+                <div class="score" id="score">0/19</div>
+            </div>
+            
+            <div class="result-details">
+                <p><strong><i class="fas fa-stopwatch"></i> Thời gian hoàn thành:</strong> <span id="time-taken">0</span> giây</p>
+                <p><strong><i class="fas fa-check-circle"></i> Số câu đúng:</strong> <span id="correct-answers">0</span>/19</p>
+                <p><strong><i class="fas fa-chart-pie"></i> Tỷ lệ đúng:</strong> <span id="percentage">0</span>%</p>
+            </div>
+            
+            <button onclick="restart()"><i class="fas fa-redo"></i> Làm lại bài quiz</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="celebration"></div>
+    
+    <div id="answer-feedback" class="answer-feedback">
+        <div class="feedback-icon"></div>
+        <img class="feedback-gif" src="" alt="Feedback GIF">
+        <h3 class="feedback-text"></h3>
+    </div>
+
+    <script>
+        // Biến toàn cục
+        let currentQuestion = 0;
+        let score = 0;
+        let timer;
+        let questionTimer;
+        let timeLeft = 60;
+        let startTime;
+        let userAnswers = [];
+        let loginAttempts = 0;
+        const hints = [
+            "Gợi ý: Tên người dùng là một cụm từ đặc biệt...",
+            "Gợi ý: Bắt đầu bằng chữ 'v'...",
+            "Gợi ý: 'vợ' của ai đó...",
+            "Gợi ý: 'vợ anh'...",
+            "Gợi ý: 'vợ anh Pha' (viết thường, không dấu)",
+            "Gợi ý cuối: Hãy nhập 'vợ anh pha'"
+        ];
+        
+        // Danh sách GIF vui khi trả lời đúng
+        const happyGifs = [
+            "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3AwczhyaTlqcDJnbDV2dWs4bjJ1a3Q4NzlibDA3cXhqMWpzZnRvaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HQRtuWpLutlT6BSrDu/giphy.gif",
+            "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmJ2a2o5Zng5cnNkbHg3dmZ1ODFzbGZxb2h6OWVlejZ4OXJrY3Y4byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XGPbGEocqUvw5wGQNx/giphy.gif",
+            "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnlmZThiNm5zOXZleDI3ajNpaDQ5bXh3N3hweTNkdDNybXVnM2lzbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11sBLVxNs7v6WA/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDQ4Z3kwcGU0MnN4bTdyMmY2Y3c0eHozaXdnMHo5aXN1b3NtMnVwYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rdma0nDFZMR32/giphy.gif",
+            "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2t6andsMWY0dmtnbHdtcm9iZHMwNDcwZHFpMTJpZm9mNzV3MXlzNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT5LMHxhOfscxPfIfm/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdDlnM3Vmd2x1emRjYXVsZjIxNmp3M2VwZ2ZnZzdzejc2bjE2enliZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LZElUsjl1Bu6c/giphy.gif",
+            "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDlrcmk5czdpbGNzem5vdDR1ajZwbGh2eWRoOTg2MjNvdDF0enA0eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DgB7JEuINhSz7tdAKr/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bDY4bmR6OWFyem9hNmdhOHg0OHVtMXRrNGRwN21xZG1neGRrdWFtdyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qVXyv8YYeKm1I8hP2D/giphy.gif"
+        ];
+        
+        // Danh sách GIF buồn khi trả lời sai
+        const sadGifs = [
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjMzaGpraGEzcGVpbGF2MThkejYyYjNrNnpkb3p0dzdxcWc3cWtheCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iJJ6E58EttmFqgLo96/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzFod3RzYW9jcGNtMmR5d3M5ZmI2MjJwb3NqOTRiMTcycmx3cDZkZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/NTY1kHmcLsCsg/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHk4anNuazMycXdwdnF1cXRqMWx6Zno0ZHpvc2x1aHByNGY3bjlibSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/M28rUlcjueKUE/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2Z6OGd3cmZkMXVyYWxkY2ZlZmtkY2txcWJ1anEybXBsN28yamQ3cCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8tKoIuXatuV7djFuC9/giphy.gif",
+            "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWl4aGZqZ3lmbXNuMnlkNHUwcjU2bms2cHA5d3lnZXAwdHVwcXAwbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iE34wXLdFCo1r6WGgI/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWRnOGpuNHFkcWczMWk0cDVxc2RmcXJ1aDlxczAwZXZ1ejZreXptZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QoZunxgU0Z1i8/giphy.gif"
+        ];
+        
+        // Danh sách câu hỏi
+        const questions = [
+            {
+                question: "Which word is closest in meaning to “rapid”?",
+                options: ["Slow", "Quick", "Heavy", "Weak"],
+                answer: 1
+            },
+            {
+                question: "Which word does NOT belong to the group?",
+                options: ["Happiness", "Joy", "Misery", "Delight"],
+                answer: 2
+            },
+            {
+                question: "Choose the correct sentence:",
+                options: [
+                    "If I will see him, I tell him the news.",
+                    "If I see him, I will tell him the news.",
+                    "If I saw him, I will tell him the news.",
+                    "If I see him, I tell him the news."
+                ],
+                answer: 1
+            },
+            {
+                question: "Which country has the largest population in the world (2025)?",
+                options: ["India", "China", "USA", "Indonesia"],
+                answer: 0
+            },
+            {
+                question: "I speak without a mouth and hear without ears. What am I?",
+                options: ["A book", "An echo", "A phone", "A ghost"],
+                answer: 1
+            },
+            {
+                question: "Tom is taller than Jack. Jack is taller than Sam. Who is the shortest?",
+                options: ["Tom", "Jack", "Sam", "Cannot say"],
+                answer: 2
+            },
+            {
+                question: "Why do some people prefer reading e-books instead of printed books?",
+                options: [
+                    "Because they hate libraries.",
+                    "Because e-books are more convenient and portable.",
+                    "Because they dislike reading.",
+                    "Because paper is too heavy."
+                ],
+                answer: 1
+            },
+            {
+                question: "Which collocation is correct?",
+                options: ["Do a mistake", "Make a mistake", "Take a mistake", "Have a mistake"],
+                answer: 1
+            },
+            {
+                question: "Which sentence uses the Present Perfect correctly?",
+                options: [
+                    "I have went to London last year.",
+                    "I have gone to London three times.",
+                    "I gone to London yesterday.",
+                    "I have going to London."
+                ],
+                answer: 1
+            },
+            {
+                question: "Which animal can sleep standing up?",
+                options: ["Dogs", "Horses", "Cats", "Dolphins"],
+                answer: 1
+            },
+            {
+                question: "What comes once in a minute, twice in a moment, but never in a thousand years?",
+                options: ["The sun", "The letter 'M'", "The moon", "Time"],
+                answer: 1
+            },
+            {
+                question: "Do you agree with this statement: 'Children should spend less time on smartphones'? Which option is the STRONGEST reason?",
+                options: [
+                    "Because adults said so.",
+                    "Because it can harm their eyes and reduce social interaction.",
+                    "Because phones are expensive.",
+                    "Because Wi-Fi is slow."
+                ],
+                answer: 1
+            },
+            {
+                question: "Choose the opposite of 'scarce'.",
+                options: ["Rare", "Abundant", "Precious", "Absent"],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a renewable energy source?",
+                options: ["Coal", "Oil", "Wind", "Gas"],
+                answer: 2
+            },
+            {
+                question: "You see a boat filled with people. It hasn't sunk, but when you look again you don't see a single person on the boat. Why?",
+                options: [
+                    "They all jumped into the water.",
+                    "They all went inside the cabin.",
+                    "They were all married.",
+                    "The boat disappeared."
+                ],
+                answer: 2
+            },
+            {
+                question: "Which is the correct second conditional sentence?",
+                options: [
+                    "If I am rich, I will buy a car.",
+                    "If I were rich, I would buy a car.",
+                    "If I was rich, I buy a car.",
+                    "If I were rich, I will buy a car."
+                ],
+                answer: 1
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Jupiter", "Mars", "Saturn"],
+                answer: 2
+            },
+            {
+                question: "What has to be broken before you can use it?",
+                options: ["An egg", "A phone", "A chair", "A lock"],
+                answer: 0
+            },
+            {
+                question: "What is the main disadvantage of relying too much on social media?",
+                options: [
+                    "You might get bored.",
+                    "It can reduce face-to-face communication and productivity.",
+                    "Your phone battery runs out quickly.",
+                    "You may miss old-fashioned letters."
+                ],
+                answer: 1
+            }
+        ];
+        
+        // Hàm đăng nhập
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const messageElement = document.getElementById('login-message');
+            const hintElement = document.getElementById('hint');
+            
+            if (username.toLowerCase() === "vợ anh pha" || username.toLowerCase() === "vo anh pha") {
+                messageElement.textContent = "Đăng nhập thành công!";
+                messageElement.className = "message success";
+                hintElement.textContent = "";
+                loginAttempts = 0;
+                
+                // Hiển thị màn hình chào mừng sau 1 giây
+                setTimeout(() => {
+                    showScreen('welcome-screen');
+                }, 1000);
+            } else {
+                loginAttempts++;
+                messageElement.textContent = "Tên đăng nhập không chính xác. Vui lòng thử lại!";
+                messageElement.className = "message error";
+                
+                // Hiển thị gợi ý dần dần
+                if (loginAttempts <= hints.length) {
+                    hintElement.innerHTML = `<i class="fas fa-lightbulb"></i> ${hints[loginAttempts - 1]}`;
+                } else {
+                    hintElement.innerHTML = `<i class="fas fa-lightbulb"></i> Gợi ý: Hãy nhập 'vợ anh pha'`;
+                }
+                
+                // Hiệu ứng lắc khi nhập sai
+                document.getElementById('username').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.getElementById('username').style.animation = '';
+                }, 500);
+            }
+        }
+        
+        // Bắt đầu làm bài
+        function startQuiz() {
+            showScreen('quiz-screen');
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            timeLeft = 60;
+            startTime = new Date();
+            
+            document.getElementById('time').textContent = timeLeft;
+            document.getElementById('timer').classList.remove('warning');
+            loadQuestion();
+            
+            // Bắt đầu đếm ngược thời gian cho câu hỏi
+            startQuestionTimer();
+        }
+        
+        // Bắt đầu bộ đếm thời gian cho câu hỏi hiện tại
+        function startQuestionTimer() {
+            clearInterval(questionTimer);
+            timeLeft = 60;
+            document.getElementById('time').textContent = timeLeft;
+            document.getElementById('timer').classList.remove('warning');
+            
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time').textContent = timeLeft;
+                
+                // Cảnh báo khi thời gian sắp hết
+                if (timeLeft <= 10) {
+                    document.getElementById('timer').classList.add('warning');
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    timeUp();
+                }
+            }, 1000);
+        }
+        
+        // Xử lý khi hết thời gian
+        function timeUp() {
+            const correctIndex = questions[currentQuestion].answer;
+            const options = document.querySelectorAll('.option');
+            
+            // Đánh dấu đáp án đúng
+            options[correctIndex].classList.add('correct');
+            options[correctIndex].querySelector('i').className = 'fas fa-check-circle';
+            
+            // Lưu câu trả lời của người dùng (không có đáp án)
+            userAnswers.push({
+                question: questions[currentQuestion].question,
+                userAnswer: null,
+                correctAnswer: correctIndex,
+                isCorrect: false,
+                timeUp: true
+            });
+            
+            // Hiển thị thông báo hết thời gian
+            const quizScreen = document.getElementById('quiz-screen');
+            let timeupMsg = document.getElementById('timeup-message');
+            
+            if (!timeupMsg) {
+                timeupMsg = document.createElement('div');
+                timeupMsg.id = 'timeup-message';
+                timeupMsg.className = 'timeup-message';
+                timeupMsg.innerHTML = '<i class="fas fa-hourglass-end"></i> <strong>Hết thời gian!</strong> Bạn không trả lời kịp câu hỏi này.';
+                quizScreen.insertBefore(timeupMsg, document.getElementById('options'));
+            }
+            
+            // Ẩn nút tiếp theo
+            document.getElementById('next-btn').style.display = 'none';
+            
+            // Chuyển câu hỏi sau 3 giây
+            setTimeout(() => {
+                if (timeupMsg) timeupMsg.remove();
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                    startQuestionTimer();
+                } else {
+                    finishQuiz();
+                }
+            }, 3000);
+        }
+        
+        // Tải câu hỏi
+        function loadQuestion() {
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                document.getElementById('question').textContent = q.question;
+                document.getElementById('current-question').textContent = currentQuestion + 1;
+                
+                // Cập nhật thanh tiến trình
+                const progress = ((currentQuestion) / questions.length) * 100;
+                document.getElementById('progress').style.width = `${progress}%`;
+                
+                // Hiển thị các lựa chọn
+                const optionsContainer = document.getElementById('options');
+                optionsContainer.innerHTML = '';
+                
+                q.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.innerHTML = `<i class="far fa-circle"></i> ${option}`;
+                    optionElement.setAttribute('data-index', index);
+                    optionElement.onclick = function() {
+                        selectOption(this);
+                    };
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // Ẩn nút "Tiếp theo" cho đến khi người dùng chọn một đáp án
+                document.getElementById('next-btn').style.display = 'none';
+            } else {
+                clearInterval(questionTimer);
+                finishQuiz();
+            }
+        }
+        
+        // Chọn một đáp án
+        function selectOption(element) {
+            // Dừng bộ đếm thời gian
+            clearInterval(questionTimer);
+            
+            // Xóa tất cả các lựa chọn trước đó
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('i').className = 'far fa-circle';
+            });
+            
+            // Đánh dấu lựa chọn hiện tại
+            element.classList.add('selected');
+            element.querySelector('i').className = 'fas fa-dot-circle';
+            
+            // Hiển thị nút "Tiếp theo"
+            document.getElementById('next-btn').style.display = 'block';
+        }
+        
+        // Chuyển đến câu hỏi tiếp theo
+        function nextQuestion() {
+            const selectedOption = document.querySelector('.option.selected');
+            if (selectedOption) {
+                const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+                const correctIndex = questions[currentQuestion].answer;
+                
+                // Lưu câu trả lời của người dùng
+                userAnswers.push({
+                    question: questions[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: correctIndex,
+                    isCorrect: selectedIndex === correctIndex
+                });
+                
+                // Kiểm tra đáp án
+                if (selectedIndex === correctIndex) {
+                    score++;
+                    selectedOption.classList.add('correct');
+                    showFeedback(true);
+                    createHearts();
+                } else {
+                    selectedOption.classList.add('incorrect');
+                    // Đánh dấu đáp án đúng
+                    const options = document.querySelectorAll('.option');
+                    options[correctIndex].classList.add('correct');
+                    options[correctIndex].querySelector('i').className = 'fas fa-check-circle';
+                    showFeedback(false);
+                    createCats();
+                }
+                
+                // Ẩn nút tiếp theo
+                document.getElementById('next-btn').style.display = 'none';
+                
+                // Chờ một chút để hiển thị kết quả trước khi chuyển câu
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < questions.length) {
+                        loadQuestion();
+                        startQuestionTimer();
+                    } else {
+                        finishQuiz();
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Hiển thị phản hồi
+        function showFeedback(isCorrect) {
+            const feedback = document.getElementById('answer-feedback');
+            const feedbackIcon = feedback.querySelector('.feedback-icon');
+            const feedbackText = feedback.querySelector('.feedback-text');
+            const feedbackGif = feedback.querySelector('.feedback-gif');
+            
+            if (isCorrect) {
+                feedback.className = 'answer-feedback feedback-correct';
+                feedbackIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                feedbackText.textContent = 'Chính xáccc! Em làm tốt lắm!';
+                // Chọn ngẫu nhiên một GIF vui
+                const randomGif = happyGifs[Math.floor(Math.random() * happyGifs.length)];
+                feedbackGif.src = randomGif;
+            } else {
+                feedback.className = 'answer-feedback feedback-incorrect';
+                feedbackIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                feedbackText.textContent = 'Chùi ui sai rùii. Em cố gắng lên nhé!';
+                // Chọn ngẫu nhiên một GIF buồn
+                const randomGif = sadGifs[Math.floor(Math.random() * sadGifs.length)];
+                feedbackGif.src = randomGif;
+            }
+            
+            feedback.style.display = 'block';
+            
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 2500);
+        }
+        
+        // Tạo hiệu ứng trái tim
+        function createHearts() {
+            const celebration = document.getElementById('celebration');
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'hearts';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.color = ['#ff4757', '#ff6b81', '#ff9ff3', '#f368e0'][Math.floor(Math.random() * 4)];
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                celebration.appendChild(heart);
+                
+                setTimeout(() => {
+                    celebration.removeChild(heart);
+                }, 4000);
+            }
+        }
+        
+        // Tạo hiệu ứng mèo
+        function createCats() {
+            const celebration = document.getElementById('celebration');
+            
+            for (let i = 0; i < 5; i++) {
+                const cat = document.createElement('div');
+                cat.className = 'cat';
+                cat.innerHTML = '<i class="fas fa-cat"></i>';
+                cat.style.left = Math.random() * 100 + 'vw';
+                cat.style.top = (Math.random() * 50 + 50) + 'vh';
+                cat.style.color = '#ff9ff3';
+                cat.style.fontSize = (Math.random() * 20 + 30) + 'px';
+                celebration.appendChild(cat);
+                
+                setTimeout(() => {
+                    celebration.removeChild(cat);
+                }, 3000);
+            }
+            
+            // Thêm hoa hồng
+            for (let i = 0; i < 10; i++) {
+                const rose = document.createElement('div');
+                rose.className = 'rose';
+                rose.innerHTML = '<i class="fas fa-feather-alt"></i>';
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.top = -50 + 'px';
+                rose.style.color = ['#ff4757', '#ff6b81', '#ff9ff3', '#f368e0'][Math.floor(Math.random() * 4)];
+                rose.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                celebration.appendChild(rose);
+                
+                setTimeout(() => {
+                    celebration.removeChild(rose);
+                }, 4000);
+            }
+        }
+        
+        // Kết thúc bài quiz
+        function finishQuiz() {
+            const endTime = new Date();
+            const timeTaken = Math.floor((endTime - startTime) / 1000);
+            
+            showScreen('result-screen');
+            document.getElementById('score').textContent = `${score}/${questions.length}`;
+            document.getElementById('time-taken').textContent = timeTaken;
+            document.getElementById('correct-answers').textContent = score;
+            document.getElementById('percentage').textContent = Math.round((score / questions.length) * 100);
+            
+            // Hiển thị thông điệp phù hợp
+            const resultMessage = document.getElementById('result-message');
+            if (score === questions.length) {
+                resultMessage.innerHTML = "Chúc mừng <span class='welcome-message'>Vợ anh Pha</span> đã hoàn thành xuất sắc bài trắc nghiệm! <i class='fas fa-star'></i>";
+                createHearts();
+                createFireworks();
+            } else if (score >= questions.length * 0.7) {
+                resultMessage.innerHTML = "Chúc mừng <span class='welcome-message'>Vợ anh Pha</span> đã hoàn thành tốt bài trắc nghiệm! <i class='fas fa-thumbs-up'></i>";
+                createHearts();
+            } else {
+                resultMessage.innerHTML = "Cảm ơn <span class='welcome-message'>Vợ anh Pha</span> đã hoàn thành bài trắc nghiệm! Hãy thử lại lần nữa nhé! <i class='fas fa-heart'></i>";
+                createCats();
+            }
+        }
+        
+        // Tạo hiệu ứng pháo hoa
+        function createFireworks() {
+            const celebration = document.getElementById('celebration');
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    for (let j = 0; j < 5; j++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'confetti';
+                        firework.style.left = Math.random() * 100 + 'vw';
+                        firework.style.backgroundColor = ['#ff4757', '#ff6b81', '#ff9ff3', '#f368e0', '#7efff5'][Math.floor(Math.random() * 5)];
+                        celebration.appendChild(firework);
+                        
+                        setTimeout(() => {
+                            celebration.removeChild(firework);
+                        }, 5000);
+                    }
+                }, i * 300);
+            }
+        }
+        
+        // Làm lại bài quiz
+        function restart() {
+            showScreen('welcome-screen');
+        }
+        
+        // Hiển thị màn hình được chỉ định
+        function showScreen(screenId) {
+            // Ẩn tất cả các màn hình
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Hiển thị màn hình được yêu cầu
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        // Cho phép nhấn Enter để đăng nhập
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+        
+        // Thêm hiệu ứng lắc
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
